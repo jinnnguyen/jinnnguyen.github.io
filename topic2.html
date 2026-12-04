@@ -14,7 +14,7 @@
             <li><a href="topic1.html">Topic 1</a></li>
             <li><a href="topic2.html">Topic 2</a></li>
             <li><a href="concepts.html">Key Concepts</a></li>
-            <li><a href="quiz.html">Quiz</a></li> <!-- Added Quiz Link -->
+            <li><a href="quiz.html">Quiz</a></li>
             <li><a href="references.html">References</a></li>
             <li><a href="about.html">About</a></li>
         </ul>
@@ -32,6 +32,9 @@
                 A service worker is an event-driven worker registered with a specific origin and path. 
                 It runs in a background thread separate from the main application script, intercepting network requests and interacting with caches.
             </p>
+            <p>
+                Unlike traditional web scripts that execute synchronously within the main browser thread, a service worker operates as a client-agnostic background proxy. Because it runs on a separate worker thread, it has no direct access to the Document Object Model (DOM), keeping the user interface completely jank-free and responsive.
+            </p>
             
             <!-- Table requirement -->
             <table class="content-table">
@@ -44,23 +47,37 @@
                 <tbody>
                     <tr>
                         <td>Registration</td>
-                        <td>The browser is instructed to download and register the service worker script.</td>
+                        <td>The browser is instructed to download and register the service worker script via the main thread.</td>
                     </tr>
                     <tr>
                         <td>Installation</td>
-                        <td>Core assets are cached locally before the worker becomes active.</td>
+                        <td>Core assets are cached locally using the Cache API before the worker becomes active.</td>
                     </tr>
                     <tr>
                         <td>Activation</td>
-                        <td>The service worker takes control over pages and cleans up old caches.</td>
+                        <td>The service worker takes control over pages and cleans up obsolete caches from previous deployments.</td>
+                    </tr>
+                    <tr>
+                        <td>Fetch & Idle</td>
+                        <td>Intercepts live network requests and manages offline fallback responses.</td>
                     </tr>
                 </tbody>
             </table>
         </section>
+
+        <section>
+            <h2>Core Caching Strategies</h2>
+            <p>To optimize performance and achieve robust offline reliability, service workers implement specific architectural caching strategies when responding to network requests:</p>
+            <ul>
+                <li><strong>Cache-First:</strong> Checks the local cache first for instant loading, falling back to the network only if necessary (best for static assets like CSS, images, and fonts).</li>
+                <li><strong>Network-First:</strong> Attempts to fetch fresh data from the network first, falling back to the cached version when offline (best for dynamic content and API feeds).</li>
+                <li><strong>Stale-While-Revalidate:</strong> Instantly returns cached content for speed while fetching a fresh copy in the background to update the cache for next time.</li>
+            </ul>
+        </section>
     </main>
 
     <footer>
-    <p>Note: This is a class project for <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #85c1e9;">IT3203</a>.</p>
+        <p>Note: This is a class project for <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #85c1e9;">IT3203</a>.</p>
     </footer>
 
 </body>
