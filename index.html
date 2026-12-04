@@ -1,48 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PWA Research Project - Home</title>
-    <!-- Link to the single external CSS file -->
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
-
-    <!-- Consistent Main Menu -->
-    <nav>
-        <ul class="nav-menu">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="topic1.html">Topic 1</a></li>
-            <li><a href="topic2.html">Topic 2</a></li>
-            <li><a href="concepts.html">Key Concepts</a></li>
-            <li><a href="quiz.html">Quiz</a></li>
-            <li><a href="references.html">References</a></li>
-            <li><a href="about.html">About</a></li>
-        </ul>
-    </nav>
-
-    <header>
-        <h1 id="main-heading">Progressive Web Applications (PWAs)</h1>
-        <p>Exploring the Future of Cross-Platform Web Experiences</p>
-    </header>
-
-    <main>
+<main>
         <section>
-            <h2>Abstract & Introduction</h2>
+            <h2>Abstract &amp; Introduction</h2>
             <p id="intro-abstract">
-                Progressive Web Applications represent a hybrid between regular web pages and mobile applications. 
-                This research project investigates how modern web technologies enable offline functionality, push notifications, 
-                and native-like performance directly through standard web browsers.
+                Progressive Web Applications (PWAs) represent a transformative hybrid between traditional websites and native mobile applications, combining the universal reach of the open web with the rich, interactive capabilities of installed software. Historically, organizations had to maintain separate, costly codebases for iOS, Android, and desktop platforms—or settle for mobile websites that broke down under unstable network conditions.
+            </p>
+            <p>
+                Modern PWAs eliminate this trade-off. This research project investigates how contemporary browser APIs, background caching architectures, and secure web protocols enable instant loading, resilient offline functionality, home-screen installability, and re-engaging push notifications directly through standard web browsers—bypassing app store distribution friction and allowing instant, seamless updates across all devices.
             </p>
         </section>
 
         <section>
             <h2>Key Terms</h2>
             <ul>
-                <li><strong>Service Worker:</strong> A script that runs in the background, separate from a web page.</li>
-                <li><strong>Manifest File:</strong> A JSON file that provides details about a web application.</li>
-                <li><strong>HTTPS:</strong> A secure protocol required to host and run service workers.</li>
+                <li><strong>Service Worker:</strong> A programmable, event-driven JavaScript proxy that runs in a background thread separate from the main web page. It intercepts network requests, manages local asset caching, and powers offline functionality and background syncing.</li>
+                <li><strong>Web App Manifest:</strong> A standardized JSON configuration file that defines application metadata—such as the app's name, icons, theme colors, and standalone display mode—allowing browsers to install the PWA directly onto a device's home screen.</li>
+                <li><strong>HTTPS Security:</strong> An encrypted transport protocol strictly required by modern browsers to verify site authenticity, prevent data tampering, and authorize powerful background APIs like service workers and push notifications.</li>
+                <li><strong>App Shell Architecture:</strong> A design pattern that separates the core user interface skeleton (minimal HTML, CSS, and JavaScript) from dynamic content, caching the shell locally so repeat visits render instantaneously regardless of network speed.</li>
+                <li><strong>Cross-Platform Installability:</strong> The ability for users to add a web application directly to their mobile or desktop operating system from a browser, launching it in its own dedicated window without browser navigation bars or app store intermediaries.</li>
             </ul>
         </section>
 
@@ -57,11 +31,3 @@
             </ol>
         </section>
     </main>
-
-    <!-- Footer with class project note and required link -->
-    <footer>
-        <p>Note: This is a class project for <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #85c1e9;">IT3203</a>.</p>
-    </footer>
-
-</body>
-</html>
