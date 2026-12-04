@@ -14,7 +14,7 @@
             <li><a href="topic1.html">Topic 1</a></li>
             <li><a href="topic2.html">Topic 2</a></li>
             <li><a href="concepts.html">Key Concepts</a></li>
-            <li><a href="quiz.html">Quiz</a></li> <!-- Added Quiz Link -->
+            <li><a href="quiz.html">Quiz</a></li>
             <li><a href="references.html">References</a></li>
             <li><a href="about.html">About</a></li>
         </ul>
@@ -30,7 +30,10 @@
             <h2>Introduction to PWAs</h2>
             <p>
                 Traditional web applications break down when network connections fail or become unstable. 
-                Progressive Web Applications solve this limitation by utilizing modern browser APIs to create resilient experiences.
+                Progressive Web Applications (PWAs) solve this limitation by utilizing modern browser APIs to create resilient, cross-platform experiences that work seamlessly across desktop and mobile devices.
+            </p>
+            <p>
+                Coined in 2015 by Google engineers Alex Russell and Frances Berriman, the term "Progressive Web App" refers to an architectural philosophy rooted in progressive enhancement. Rather than forcing users to choose between the broad reach of a website and the rich performance of a native app, PWAs layer modern capabilities onto a standard web foundation so they work for every user regardless of browser or connection quality.
             </p>
 
             <!-- Image requirement with style to keep it normal sized -->
@@ -41,18 +44,34 @@
         </section>
 
         <section>
-            <h2>Core Characteristics</h2>
-            <!-- List requirement -->
+            <h2>Bridging the Gap: Web Reach vs. Native Capability</h2>
+            <p>
+                PWAs sit directly at the intersection of traditional web advantages and native mobile application strengths:
+            </p>
             <ul>
-                <li><strong>Reliable:</strong> Load instantly and never fail, even in uncertain network conditions.</li>
-                <li><strong>Fast:</strong> Respond quickly to user interactions with smooth animations and scrolling.</li>
-                <li><strong>Engaging:</strong> Feel like a natural app on the device, with immersive user experiences.</li>
+                <li><strong>From the Web Platform:</strong> PWAs inherit universal linkability (shareable via a standard URL), cross-platform compatibility from a single codebase, and low distribution friction without app store review delays.</li>
+                <li><strong>From Native Platform Apps:</strong> PWAs adopt offline resilience via local caching, hardware integration, a standalone window free of browser address bars, and an installable home-screen icon.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Core Characteristics</h2>
+            <ul>
+                <li>
+                    <strong>Reliable:</strong> Load instantly and never fail, even in uncertain or completely offline network conditions. Powered by service workers and the Cache API, PWAs intercept network requests to serve locally stored assets instead of displaying browser connection errors.
+                </li>
+                <li>
+                    <strong>Fast:</strong> Respond quickly to user interactions with smooth 60fps animations and scrolling. Through the <em>App Shell architecture</em>, the core UI skeleton loads immediately from local cache while dynamic data streams asynchronously in the background.
+                </li>
+                <li>
+                    <strong>Engaging:</strong> Feel like a natural app on the device, with immersive user experiences. Using a <em>Web App Manifest</em> and Web Push APIs, users can install the app directly to their home screen and receive timely background notifications.
+                </li>
             </ul>
         </section>
     </main>
 
     <footer>
-        <p>Note: This is a class project for <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #85c1e9;">IT3203</a>[cite: 1].</p>
+        <p>Note: This is a class project for <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #85c1e9;">IT3203</a>.</p>
     </footer>
 
 </body>
