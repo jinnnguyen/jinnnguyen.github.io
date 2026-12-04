@@ -15,7 +15,7 @@
             <li><a href="topic1.html">Topic 1</a></li>
             <li><a href="topic2.html">Topic 2</a></li>
             <li><a href="concepts.html">Key Concepts</a></li>
-            <li><a href="quiz.html">Quiz</a></li> <!-- Added Quiz Link -->
+            <li><a href="quiz.html">Quiz</a></li>
             <li><a href="references.html">References</a></li>
             <li><a href="about.html">About</a></li>
         </ul>
@@ -31,45 +31,81 @@
             <h2>Overview of Concepts</h2>
             <p>Below is a summary table outlining 6 essential concepts central to Progressive Web Applications:</p>
             
-            <!-- Table Requirement -->
-            <table class="content-table">
-                <thead>
-                    <tr>
-                        <th>Concept</th>
-                        <th>Definition / Description</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1. Service Workers</td>
-                        <td>Programmable network proxies that handle background caching and offline functionality.</td>
-                    </tr>
-                    <tr>
-                        <td>2. Web App Manifest</td>
-                        <td>JSON configuration file that defines how the app appears to the user system.</td>
-                    </tr>
-                    <tr>
-                        <td>3. App Shell Architecture</td>
-                        <td>The minimal HTML, CSS, and JavaScript UI framework required to load the app layout.</td>
-                    </tr>
-                    <tr>
-                        <td>4. HTTPS Security</td>
-                        <td>Encrypted connection layer required for browser trust and feature authorization.</td>
-                    </tr>
-                    <tr>
-                        <td>5. Responsiveness</td>
-                        <td>Flexible layouts that adapt smoothly across mobile, tablet, and desktop screens.</td>
-                    </tr>
-                    <tr>
-                        <td>6. Push Notifications</td>
-                        <td>Server-sent alerts that re-engage users even when the browser window is closed.</td>
-                    </tr>
-                </tbody>
-            </table>
+            <!-- Responsive Table Wrapper -->
+            <div class="table-container">
+                <table class="content-table">
+                    <thead>
+                        <tr>
+                            <th>Concept</th>
+                            <th>Definition / Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Service Workers</td>
+                            <td>Programmable network proxies that handle background caching and offline functionality.</td>
+                        </tr>
+                        <tr>
+                            <td>2. Web App Manifest</td>
+                            <td>JSON configuration file that defines how the app appears to the user system.</td>
+                        </tr>
+                        <tr>
+                            <td>3. App Shell Architecture</td>
+                            <td>The minimal HTML, CSS, and JavaScript UI framework required to load the app layout.</td>
+                        </tr>
+                        <tr>
+                            <td>4. HTTPS Security</td>
+                            <td>Encrypted connection layer required for browser trust and feature authorization.</td>
+                        </tr>
+                        <tr>
+                            <td>5. Responsiveness</td>
+                            <td>Flexible layouts that adapt smoothly across mobile, tablet, and desktop screens.</td>
+                        </tr>
+                        <tr>
+                            <td>6. Push Notifications</td>
+                            <td>Server-sent alerts that re-engage users even when the browser window is closed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Detailed Concept Analysis</h2>
+            
+            <article style="margin-bottom: 25px;">
+                <h3>1. Service Workers</h3>
+                <p><strong>Research Context:</strong> Grounded in MDN Web Docs and Tal Ater's <em>Building Progressive Web Apps</em>, service workers act as programmable client-side proxies. They sit between the web application and the network layer, intercepting fetch requests. This separation allows developers to craft custom caching strategies that guarantee the application loads instantly even during a complete network blackout.</p>
+            </article>
+
+            <article style="margin-bottom: 25px;">
+                <h3>2. Web App Manifest</h3>
+                <p><strong>Research Context:</strong> As documented in Dennis Sheppard's <em>Beginning Progressive Web App Development</em>, the Web App Manifest bridges the gap between web pages and operating system app drawers. By defining metadata in a simple JSON format (such as theme colors, icons, and standalone display mode), it enables the browser to prompt users to install the web app directly to their home screen without app store intermediaries.</p>
+            </article>
+
+            <article style="margin-bottom: 25px;">
+                <h3>3. App Shell Architecture</h3>
+                <p><strong>Research Context:</strong> According to Google's <em>web.dev</em> architectural guidelines, the App Shell represents the minimal HTML, CSS, and JavaScript required to render the user interface frame. By caching this shell locally on the initial visit, subsequent page loads bypass network latency entirely, rendering the UI instantly before dynamically populating content via JavaScript.</p>
+            </article>
+
+            <article style="margin-bottom: 25px;">
+                <h3>4. HTTPS Security</h3>
+                <p><strong>Research Context:</strong> Security literature and browser standards enforce HTTPS as a non-negotiable prerequisite for PWAs. Because service workers have the capability to intercept network requests and alter responses, unencrypted HTTP connections are rejected by modern browsers to prevent man-in-the-middle attacks and data tampering.</p>
+            </article>
+
+            <article style="margin-bottom: 25px;">
+                <h3>5. Responsiveness</h3>
+                <p><strong>Research Context:</strong> Aligned with responsive web design best practices emphasized across technical guides, responsiveness ensures that layout elements, typography, and tables scale fluidly across viewports. Utilizing the viewport meta tag alongside flexible CSS units and media queries guarantees an accessible experience on smartphones, tablets, and desktops alike.</p>
+            </article>
+
+            <article>
+                <h3>6. Push Notifications</h3>
+                <p><strong>Research Context:</strong> Research by web engineers like Alex Russell highlights the importance of re-engagement features traditionally restricted to native apps. PWAs leverage the Push API and Notifications API to allow servers to dispatch targeted alerts, keeping users connected even when the main browser tab or window is completely closed.</p>
+            </article>
         </section>
     </main>
 
-       <footer>
+    <footer>
         <p>Note: This is a class project for <a href="https://ksuweb.github.io/IT3203/" target="_blank" style="color: #85c1e9;">IT3203</a>.</p>
     </footer>
 
