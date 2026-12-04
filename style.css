@@ -1,3 +1,8 @@
+/* --- Global Reset & Box Sizing --- */
+* {
+    box-sizing: border-box;
+}
+
 /* 1. Element Selectors */
 body {
     font-family: Arial, sans-serif;
@@ -11,7 +16,7 @@ body {
 header {
     background-color: #2c3e50;
     color: #ffffff;
-    padding: 20px;
+    padding: 20px 15px;
     text-align: center;
 }
 
@@ -24,17 +29,20 @@ footer {
 }
 
 main {
-    padding: 30px;
+    padding: 20px;
     max-width: 900px;
+    width: 100%;
     margin: 20px auto;
     background-color: #ffffff;
-    border: 1px solid #dcdcdc; /* Border requirement */
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
 }
 
 /* 2. Class Selectors (.class) */
 .nav-menu {
-    display: flex; /* Flex layout requirement */
+    display: flex;
     justify-content: center;
+    flex-wrap: wrap; /* Allows menu items to wrap nicely on smaller screens */
     background-color: #34495e;
     list-style-type: none;
     margin: 0;
@@ -42,14 +50,15 @@ main {
 }
 
 .nav-menu li {
-    margin: 0 15px;
+    margin: 5px 10px;
 }
 
 .nav-menu a {
     color: #ffffff;
     text-decoration: none;
     font-weight: bold;
-    padding: 5px 10px;
+    padding: 8px 12px;
+    display: block;
     transition: background-color 0.3s ease;
 }
 
@@ -63,6 +72,8 @@ main {
     width: 100%;
     border-collapse: collapse;
     margin-top: 20px;
+    display: block;
+    overflow-x: auto; /* Enables horizontal scrolling on small screens if the table is wide */
 }
 
 .content-table th, .content-table td {
@@ -78,8 +89,9 @@ main {
 
 /* 3. ID Selectors (#id) */
 #main-heading {
-    font-size: 2.5em;
+    font-size: 2.2em;
     margin-bottom: 10px;
+    word-wrap: break-word;
 }
 
 #intro-abstract {
@@ -89,6 +101,7 @@ main {
     padding-left: 15px;
     margin: 20px 0;
 }
+
 /* --- Quiz Page Specific Enhancements --- */
 
 #timer-box {
@@ -112,35 +125,43 @@ main {
 }
 
 .question-card label {
-    display: inline-block;
-    margin-top: 6px;
+    display: block; /* Stack labels vertically for easier tapping on mobile */
+    margin-top: 10px;
     cursor: pointer;
 }
 
 .question-card input[type="text"] {
     width: 100%;
-    padding: 10px;
+    padding: 12px; /* Slightly larger touch target */
     margin-top: 10px;
     border: 1px solid #bdc3c7;
     border-radius: 4px;
     box-sizing: border-box;
+    font-size: 16px; /* Prevents auto-zoom on iOS devices */
 }
 
 .form-actions {
     display: flex;
     gap: 15px;
     margin-top: 30px;
+    flex-wrap: wrap; /* Wraps buttons if screen is too narrow */
 }
 
-#submit-btn {
-    background-color: #27ae60;
+#submit-btn, #reset-btn {
+    flex: 1; /* Makes buttons share the width equally on small screens */
+    min-width: 120px;
     color: white;
-    padding: 12px 24px;
+    padding: 14px 20px; /* Generous touch target */
     border: none;
     border-radius: 4px;
     font-weight: bold;
     cursor: pointer;
+    font-size: 1em;
     transition: background-color 0.3s ease;
+}
+
+#submit-btn {
+    background-color: #27ae60;
 }
 
 #submit-btn:hover {
@@ -149,13 +170,6 @@ main {
 
 #reset-btn {
     background-color: #c0392b;
-    color: white;
-    padding: 12px 24px;
-    border: none;
-    border-radius: 4px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
 }
 
 #reset-btn:hover {
@@ -168,7 +182,7 @@ main {
 
 #results-section {
     margin-top: 40px;
-    padding: 25px;
+    padding: 20px;
     background-color: #f4f7f6;
     border-radius: 6px;
     border: 1px solid #bdc3c7;
@@ -188,4 +202,41 @@ main {
 .feedback-item.incorrect {
     background-color: #fadbd8;
     border-left: 5px solid #c0392b;
+}
+
+/* --- Mobile Responsive Media Queries --- */
+@media screen and (max-width: 768px) {
+    .nav-menu {
+        flex-direction: column; /* Stack navigation links vertically on phones */
+        align-items: center;
+    }
+
+    .nav-menu li {
+        margin: 4px 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-menu a {
+        padding: 10px;
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    main {
+        padding: 15px;
+        margin: 10px;
+        width: auto;
+    }
+
+    #main-heading {
+        font-size: 1.7em; /* Scale down heading for smaller viewports */
+    }
+
+    .form-actions {
+        flex-direction: column; /* Stack submit and reset buttons vertically */
+    }
+
+    #submit-btn, #reset-btn {
+        width: 100%;
+    }
 }
